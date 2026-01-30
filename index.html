@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+    <style>
+        #titulo {
+            background-color: aquamarine;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="titulo">Con Javascript puedo acceder al DOM</h1>
+    <button onclick="cambiaCSS()">Cambiar estilo</button><hr>
+    <button onclick="cambiaTexto()">Cambiar texto</button><hr>
+    <img id="imagen" src="fiordos-de-noruega.jpg.webp" width="400" alt="">
+    <button onclick="cambiaImagen()">Cambiar Imagen</button>
+    <button onclick="reducirImagen()">Cambiar tamaño de la imagen</button>
+    <script>
+        function cambiaTexto(){
+            let titulo=document.getElementById("titulo");
+            if ( titulo.innerHTML == "Se puede cambiar el texto"){
+                titulo.innerHTML = "Con Javascript puedo acceder al DOM"
+            } else{
+                titulo.innerHTML = "Se puede cambiar el texto"
+            }
+        }
+        function cambiaImagen(){
+            document.getElementById("imagen").src ="sabana-africana.jpg"
+        }
+        function cambiaCSS(){
+            document.getElementById("titulo").style.backgroundColor="blue";
+            document.getElementById("titulo").style.color= "white";
+            document.getElementById("titulo").style.fontFamily="Arial";
+            document.getElementById("titulo").style.fontSize="3em";
+        }
+        function reducirImagen(){
+            document.getElementById("imagen").width = document.getElementById ("imagen").width-100;
+        }
+    </script>
+</body>
+</html>
